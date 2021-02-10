@@ -5,17 +5,30 @@ To specify workload stages, make a yaml file (for now, let's make one called `wo
 ```yaml
 - stage: <n> (the stage number, starting from 1)
   desc: "a description of the stage, which will be printed at the start of the stage"
-  duration: the minimum amount of time the stage will run for, in seconds. This argument is required.
-  workload: the workload type, either I (linear insertion), RU,<read percent> (random read/update), or DB (delete bins)
-  tps: maximum possible transactions per second, used as a throttle (default is 0, i.e. no throttling).
-  object-spec: the object spec for the stage, otherwise inherited from the previous stage, with the first stage inheriting from the global context (see the [object spec](Object-spec) wiki page)
+  duration: the minimum amount of time the stage will run for, in seconds. This argument
+      is required.
+  workload: the workload type, either I (linear insertion), RU,<read percent> (random
+      read/update), or DB (delete bins)
+  tps: maximum possible transactions per second, used as a throttle (default is 0, i.e.
+      no throttling).
+  object-spec: the object spec for the stage, otherwise inherited from the previous stage,
+      with the first stage inheriting from the global context (see the object spec wiki
+      page)
   key-start: integer key start (if not specified, inherited from global context).
-  key-end: integer key end (if not specified, adds --keys from the global context to key-start to calculate key-end).
-  read-bins: which bins to read from records when performing read operations (has no affect if the workload doesn't contain reads). The default is to read all bins.
-  pause: maximum number of seconds to wait before this stage begins. The true wait time is chosen as a random integer number of seconds between 1 and pause. Default is 0.
-  async: when true/yes, uses asynchronous commands for this stage, dispatching those commands with only a single worker thread. Default is false.
-  random: when true/yes, randomly generates new object for each write. Otherwise, a single object is made at the beginning of the stage according to the stage's object-spec, and that same object is used for each write transaction. Default is false.
-  batch-size: specifies the batch size of reads for this stage. Default is 1, i.e. don't use batch read commands.
+  key-end: integer key end (if not specified, adds --keys from the global context to
+      key-start to calculate key-end).
+  read-bins: which bins to read from records when performing read operations (has no
+      affect if the workload doesn't contain reads). The default is to read all bins.
+  pause: maximum number of seconds to wait before this stage begins. The true wait time
+      is chosen as a random integer number of seconds between 1 and pause. Default is 0.
+  async: when true/yes, uses asynchronous commands for this stage, dispatching those
+      commands with only a single worker thread. Default is false.
+  random: when true/yes, randomly generates new object for each write. Otherwise, a
+      single object is made at the beginning of the stage according to the stage's
+      object-spec, and that same object is used for each write transaction. Default is
+      false.
+  batch-size: specifies the batch size of reads for this stage. Default is 1, i.e. don't
+      use batch read commands.
 ```
 
 Notes:
