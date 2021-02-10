@@ -24,13 +24,15 @@ D: an 8-byte double floating point bin/value
 
 The remaining two types are collection bins/values, and consist of one or multiple values (which may also themselves be collection values). They are defined as follows:
 ```
-[] - a list of values, with a multiplier in front indicating how many times to repeat that value in the list
+[] - a list of values, with a multiplier in front indicating how many times to repeat that
+     value in the list
   [3*I2] - ex: [312, 1651, 756]
   [I2, S4, I2] - ex: [892, "sfb7", 8712]
   [2*S12, 3*I1] - ex: ["b1alkr2s5pcs", "nd3iaq7brcf0", 18, 109, 212]
   [3*[I1, I1]] - ex: [[1,11],[123,240],[78,241]]
 
-{} - a map from a scalar to any value, with a multiplier in front of the key indicating how many elements to generate in the map
+{} - a map from a scalar to any value, with a multiplier in front of the key indicating how
+     many elements to generate in the map
   {5*S1:I1} - ex {"a":1, "b":2, "d":4, "z":26, "5":5}
   {2*S1:[3*I1]} - ex {"a": [1,2,3], "b": [6,7,8]}
 ```
