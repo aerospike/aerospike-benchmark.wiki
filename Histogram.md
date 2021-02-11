@@ -32,7 +32,9 @@ This is followed by the raw latency data recorded during the run. This is in the
 ```
 <histogram name> <UTC_time> <elapsed time in seconds since last record> <total number of records> <bucket 1 lower bound>:<bucket count> <bucket 2 lower bound>:<bucket count> ...
 ```
-Note that only non-zero buckets are printed, i.e. buckets with at least one record. Also note that the lower bound of the bucket in milliseconds is used to identify the buckets.
+The stage numbers and descriptions are also printed at the appropriate places between recordings.
+
+Note that only non-zero buckets are printed, i.e. buckets with at least one record. Also, the lower bound of the bucket in milliseconds is used to identify the buckets.
 
 ## Example run
 
@@ -76,8 +78,10 @@ read_hist:
 		Range max: 128000us
 		Bucket width: 4000us
 		Num buckets: 16
+Stage 0: initialization stage
 write_hist 2021-02-11T20:49:45Z, 0.123402s, 10000, 0:4571, 100:4191, 200:853, 300:174, 400:96, 500:31, 600:19, 700:2, 800:13, 900:13, 1000:4, 1100:7, 1200:3, 1300:2, 1400:2, 1500:1, 1800:1, 1900:1, 2000:3, 2100:1, 2200:2, 2300:1, 2500:1, 2700:1, 3300:3, 3400:2, 4000:1, 6000:1
 read_hist 2021-02-11T20:49:45Z, 0.123402s, 0
+Stage 1: random read/write stage
 write_hist 2021-02-11T20:49:46Z, 1.00341s, 0
 read_hist 2021-02-11T20:49:46Z, 1.00341s, 160, 0:16, 100:34, 200:39, 300:44, 400:12, 500:7, 600:4, 700:3, 800:1
 write_hist 2021-02-11T20:49:47Z, 0.99933s, 0
@@ -90,6 +94,7 @@ write_hist 2021-02-11T20:49:50Z, 0.998714s, 0
 read_hist 2021-02-11T20:49:50Z, 0.998714s, 144, 0:12, 100:35, 200:45, 300:29, 400:11, 500:3, 600:7, 800:2
 write_hist 2021-02-11T20:49:50Z, 0.002855s, 0
 read_hist 2021-02-11T20:49:50Z, 0.002855s, 0
+Stage 3: cleanup stage
 write_hist 2021-02-11T20:49:50Z, 0.103364s, 10000, 0:4228, 100:4363, 200:953, 300:234, 400:95, 500:48, 600:28, 700:16, 800:9, 900:3, 1000:5, 1100:4, 1200:2, 1300:3, 1500:2, 1600:1, 1800:1, 2000:1, 2400:1, 2600:1, 4000:2
 read_hist 2021-02-11T20:49:50Z, 0.103364s, 0
 ```
