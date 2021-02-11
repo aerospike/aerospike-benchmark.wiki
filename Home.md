@@ -3,6 +3,7 @@
 The Aerospike benchmark tool is used to benchmark the performance of an Aerospike server cluster.
 
 The benchmark tool has the following features
+ * [Raw histogram](Histogram) latency recording
  * [HDR histogram](HDR-histogram) latency recording
  * [Workload stages](Workloads), which can emulate real-world usage patterns
  * [Enhanced object-spec](Object-spec) to allow for complex record structures
