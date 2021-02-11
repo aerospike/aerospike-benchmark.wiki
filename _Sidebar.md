@@ -5,4 +5,5 @@
 - [Enhanced object-spec](Object-spec)
 
 ### Tracing
+- [Raw latency information](Histogram)
 - [HDR histogram](HDR-histogram)
