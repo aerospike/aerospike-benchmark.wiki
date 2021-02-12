@@ -26,7 +26,7 @@ For example, to run an asynchronous workload of random read/updates with 4 event
 target/benchmark --workload RU --async -W 4
 ```
 
-> See [Workload stages](Workloads) for a complete description of how to configure workloads.
+> See [workload stages](Workloads) for a complete description of how to configure workloads.
 
 The default number of event loop threads is 1.
 

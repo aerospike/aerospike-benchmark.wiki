@@ -39,3 +39,25 @@ Notes:
     * In async mode, keys are iterated from start to end, meaning you get true linear insertion/deletion from start to end (minus reordering over the network or from thread scheduling). However, in synchronous mode, each thread takes a continuous subrange of key values from the total range and iterates linearly over that range, meaning keys are not inserted in order from a global perspective
  * You can set the number of client event loop threads with `--eventLoops`, which controls the amount of concurrency possible when doing an `async` workload.
  * You can set the maximum number of outstanding asynchronous command calls with `--asyncMaxCommands` (default is 50)
+
+## Running only a single workload stage
+
+To run just a single workload stage, you can supply each of the fields from the workload stages yaml file as command line arguments.f
+
+Here is a list of all the command line arguments:
+ * `--duration` (`-t`): sets the duration of the stage
+ * `--workload` (`-w`): sets the workload type of the stage
+ * `--throughput` (`-g`): sets the target number of transactions per second
+ * `--objectSpec` (`-o`): sets the global object spec
+ * `--startKey` (`-K`): sets the global start key
+ * `--keys` (`-k`): sets the total number of keys to be used
+    * key-end is calculated as key-start + keys
+ * `--readBins`: sets the bins to be read from
+ * `--async`: run this workload in async mode
+ * `--random`: randomly generates records for each write transaction
+ * `--batchSize`: sets the batch size on read transactions
+
+For example, to run a 30-second long async random read/update workload (50% reads/writes), randomly generating each record on writes, run:
+```sh
+target/benchmark -t 30 -w RU,50 --async --random
+```
