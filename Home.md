@@ -13,11 +13,6 @@ For a full list of usage options, see [usage](Usage).
 Supported OS's:
  * Linux
 
-External dependencies:
- * [Aerospike C Client](https://github.com/aerospike/aerospike-client-c)
- * libyaml
- * libev, libuv, or libevent, if an event library is used
-
 ## Get started
 
 ### Dependencies
@@ -26,6 +21,7 @@ Before building, you need to have a local copy of the [Aerospike C Client](https
 
 Additional external dependencies:
  * libyaml
+ * libev, libuv, or libevent, if an event library is used
 
 ### Build
 
