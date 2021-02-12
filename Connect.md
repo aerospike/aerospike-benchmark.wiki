@@ -23,6 +23,8 @@ For example, to log into a server with username "MyUsername" and password "MyPas
 target/benchmark -U MyUsername -PMyPassword
 ```
 
+To set the authentication mode on the username/password credentials provided, use `--auth` followed by one of `INTERNAL`, `EXTERNAL`, or `EXTERNAL_SECURE` (the default is `INTERNAL`).
+
 ## Socket/connection timeouts
 
 To set the total timeout on all transactions (i.e. start-to-finish timeout), pass the `--timeout` (or `-T`) flag followed by the timeout in milliseconds. To specify different timeouts for read and write transactions, use `--readTimeout` and `--writeTimeout`.
@@ -35,6 +37,8 @@ target/benchmark -T 1000
 To set timeouts on the socket connections, pass the `--socketTimtout` flag followed by the timeout in milliseconds. To specify different timeouts for read and write socket connections, use `--readSocketTimeout` and `--writeSocketTimeout`.
 
 To set the maximum number of retries before aborting the current transaction, use `--maxRetries`. The default max number of retris is 1.
+
+
 
 ```
 # Connect to localhost:3000 using test namespace.
