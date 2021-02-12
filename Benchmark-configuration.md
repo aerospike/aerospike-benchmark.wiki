@@ -30,3 +30,27 @@ target/benchmark --workload RU --async -W 4
 
 The default number of event loop threads is 1.
 
+## TLS options
+
+ * `--tlsEnable`: enables TLS (default is disabled).
+ * `--tlsCaFile <path>`: set the TLS certificate authority file.
+ * `--tlsCaPath <path>`: set the TLS certificate authority directory.
+ * `--tlsProtocols <protocols>`: set the TLS protocol selection criteria.
+ * `--tlsCipherSuite <suite>`: set the TLS cipher selection criteria.
+ * `--tlsCrlCheck`: enable CLR checking for leaf certs.
+ * `--tlsCertBlackList <path>`: path to a certificate blacklist file.
+ * `--tlsLogSessionInfo`: log TLS connected session info.
+ * `--tlsKeyFile <path>`: set the TLS client key file for mutual authentication.
+ * `--tlsCertFile <path>`: set the TLS client certificate chain file for mutual authentication.
+ * `--tlsLoginOnly`: use TLS for node login only.
+
+## Other configuration options
+
+ * `--shared` (`-S`): use shared memory cluster tending.
+ * `--replica {master|any|sequence}>` (`-C`): which replica to use for reads (default is master).
+ * `--readModeAP {one,all}` (`-N`): read mode for AP (availability) namespaces (default is one).
+ * `--readModeSC {session,linearize,allowReplica,allowUnavailable}` (`-B`): read mode for SC (strong consistency) namespaces (default is session).
+ * `--commitLevel {all,master}` (`-M`): write commit guarantee level (default is all).
+ * `--connPoolsPerNode` (`-Y`): number of connection pools per node (default is 1).
+ * `--durableDelete` (`-D`): all transactions will set the durable-delete flag, which indicates to the server that if the transaction results in a delete, to generate a tombstone for the deleted record.
+
