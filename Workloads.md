@@ -42,7 +42,7 @@ Notes:
 
 ## Running only a single workload stage
 
-To run just a single workload stage, you can supply each of the fields from the workload stages yaml file as command line arguments.f
+To run just a single workload stage, you can supply each of the fields from the workload stages yaml file as command line arguments.
 
 Here is a list of all the command line arguments:
  * `--duration` (`-t`): sets the duration of the stage
