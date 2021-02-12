@@ -1,5 +1,3 @@
-Some sample arguments are:
-
 ## Connecting to an Aerospike cluster
 
 To connect to an Aerospike cluster, pass the `--hosts` flag (or `-h` for short), followed by a list of seed host(s) with format `hostname1[:tlsname1][:port1][,...]`. For more information on how to format this string, see the documentation for `as_config_add_hosts` [here](https://www.aerospike.com/apidocs/c/d0/d99/structas__config.html).
