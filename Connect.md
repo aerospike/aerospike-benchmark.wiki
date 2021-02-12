@@ -38,21 +38,3 @@ To set timeouts on the socket connections, pass the `--socketTimtout` flag follo
 
 To set the maximum number of retries before aborting the current transaction, use `--maxRetries`. The default max number of retris is 1.
 
-
-
-```
-# Connect to localhost:3000 using test namespace.
-# Read 80% and write 20% of the time using 8 concurrent threads.
-# Use 1000000 keys and 1400 length byte array values using a single bin.
-# Timeout after 50ms for reads and writes.
-# Restrict transactions/second to 2500.
-target/benchmarks -h 127.0.0.1 -p 3000 -n test -k 1000000 -o B:1400 -w RU,80 -g 2500 -T 50 -z 8
-```
-
-```
-# Benchmark asynchronous methods using 1 event loop.
-# Limit the maximum number of concurrent commands to 50.
-# Use and 50% read 50% write pattern.
-target/benchmarks -h 127.0.0.1 -p 3000 -n test -k 1000000 -o S:50 -w RU,50 --async --asyncMaxCommands 50 --eventLoops 1
-```
-
