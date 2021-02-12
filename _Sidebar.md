@@ -1,6 +1,7 @@
 - [[Home]]
 
 ### Configuration
+- [Network Configuration](Connect)
 - [Workload stages](Workloads)
 - [Enhanced object-spec](Object-spec)
 
