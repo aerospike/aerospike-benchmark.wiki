@@ -3,6 +3,7 @@
 ### Configuration
 - [Network Configuration](Network-configuration)
 - [Benchmark Configuration](Benchmark-configuration)
+- [[Compression]]
 - [Workload stages](Workloads)
 - [Enhanced object-spec](Object-spec)
 
