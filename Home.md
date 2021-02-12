@@ -34,10 +34,27 @@ with `EVENT_LIB` matching the event library used when the C client was compiled,
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 ```
 
-After this, run the tests with:
+Now, the benchmark executable will be located at `target/benchmark`.
+
+
+### Running Tests and Coverage
+
+To run the unit tests, call
+
 ```sh
 make test [EVENT_LIB=libev|libuv|libevent]
 ```
 
-Now, the benchmark executable will be located at `target/benchmark`.
+To generate coverage data for the unit tests, run
+
+```sh
+make coverage [EVENT_LIB=libev|libuv|libevent]
+```
+> note: this will rerun the tests.
+
+To view coverage data in the console, run
+
+```sh
+make report
+```
 
