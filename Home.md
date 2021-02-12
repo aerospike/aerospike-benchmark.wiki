@@ -42,5 +42,5 @@ After this, run the tests with:
 make test [EVENT_LIB=libev|libuv|libevent]
 ```
 
-Now, the benchmark executable will be at `target/benchmark`.
+Now, the benchmark executable will be located at `target/benchmark`.
 
