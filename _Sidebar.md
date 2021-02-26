@@ -6,6 +6,7 @@
 - [[Compression]]
 - [Workload stages](Workloads)
 - [Enhanced object-spec](Object-spec)
+- [[Usage]]
 
 ### Tracing
 - [Raw latency information](Histogram)
