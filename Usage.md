@@ -1,6 +1,6 @@
+This page is a complete list of all flags that the benchmark binary accepts.
 
-Usage: target/benchmark <options>
-options:
+To see this message in terminal, run `<benchmark_executable> --help` after building.
 
 ```
    --help
